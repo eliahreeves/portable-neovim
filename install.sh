@@ -55,7 +55,7 @@ else
 	exit 1
 fi
 
-image="docker.io/nunibye/portable-neovim"
+image="docker.io/eliahreeves/portable-neovim"
 
 # Prepare arguments: default to '.' when none provided
 if [ $# -eq 0 ]; then

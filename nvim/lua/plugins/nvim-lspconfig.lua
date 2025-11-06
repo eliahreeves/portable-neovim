@@ -12,7 +12,7 @@ return {
             vim.lsp.enable("rust_analyzer")
             vim.lsp.enable("texlab")
             vim.lsp.enable("ltex_plus")
-            vim.lsp.enable("basedpyright")
+            vim.lsp.enable("pyright")
         end,
     },
 }

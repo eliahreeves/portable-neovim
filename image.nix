@@ -1,26 +1,25 @@
 {pkgs ? import <nixpkgs> {}}: let
-  nvimConfig =
-    pkgs.runCommand "local-nvim-config" {
-      src = ./nvim;
-    } ''
-      mkdir -p $out/root/.config
-      cp -r $src $out/root/.config/nvim
-    '';
+  nvimConfig = pkgs.runCommand "nvim-config" {} ''
+    mkdir -p "$out/root/.config"
+    cp -r ${./nvim} "$out/root/.config/nvim"
+  '';
 in
   pkgs.dockerTools.buildImage {
-    name = "portable-neovim";
+    name = "eliahreeves/portable-neovim";
     tag = "latest";
 
     copyToRoot = pkgs.buildEnv {
       name = "image-contents";
       paths = with pkgs; [
-        nvimConfig
         neovim
         clang
         git
         cacert
         fd
         ripgrep
+
+        busybox
+        bash
 
         tree-sitter
         # nix
@@ -37,13 +36,15 @@ in
         gofumpt
         # python
         ruff
-        basedpyright
+        pyright
         # ts
         vtsls
         eslint
         # rust
         rust-analyzer
         rustfmt
+        # include the local nvim config packaged above
+        nvimConfig
       ];
     };
 
@@ -52,7 +53,7 @@ in
         "HOME=/root"
         "SSL_CERT_FILE=${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt"
       ];
-      WorkingDir = "/project";
+      WorkingDir = "/root";
       Entrypoint = [
         "${pkgs.neovim}/bin/nvim"
       ];
